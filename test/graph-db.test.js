@@ -9,10 +9,9 @@ const { PhilosophySchema } = require('../js/core/schema.js');
 globalThis.PhilosophySchema = PhilosophySchema;
 const { PhilosophyGraphDatabase } = require('../js/core/graph-db.js');
 
-// graph-db.js tarayıcıda CDN'den gelen graphology'yi bekler; Node'da aynı
-// kütüphane devDependency olarak kuruludur (taklit değil, gerçek Graph).
+// Node'da graphology devDependency olarak kurulu; DI ile constructor'a verilir
+// (tarayıcıda window.graphology'den otomatik çözülür).
 const Graph = require('graphology');
-globalThis.window = { graphology: { Graph } };
 
 function makeEntity(id, era = 'antik') {
   return {
@@ -28,7 +27,7 @@ function makeDb() {
     { from: 'a', to: 'b', type: 'master', label: 'öğretti' },
     { from: 'c', to: 'b', type: 'influence', label: 'etkilendi' }
   ];
-  return new PhilosophyGraphDatabase(entities, relations);
+  return new PhilosophyGraphDatabase(entities, relations, { graphCtor: Graph });
 }
 
 const db = makeDb();
@@ -57,4 +56,17 @@ test('findPath: aynı düğüm → tek elemanlı yol', () => {
 test('findPath: bilinmeyen id → null', () => {
   assert.strictEqual(db.findPath('a', 'yok'), null);
   assert.strictEqual(db.findPath('yok', 'a'), null);
+});
+
+test('constructor: graphCtor verilmeden window da yoksa anlamlı hata fırlatır', () => {
+  const savedWindow = globalThis.window;
+  delete globalThis.window;
+  try {
+    assert.throws(
+      () => new PhilosophyGraphDatabase({}, []),
+      /Graphology kütüphanesi yüklenemedi/
+    );
+  } finally {
+    if (savedWindow !== undefined) globalThis.window = savedWindow;
+  }
 });

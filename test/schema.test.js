@@ -15,10 +15,8 @@ const { RAW_ENTITIES } = require('../js/data/entities.js');
 const { RAW_RELATIONS } = require('../js/data/relations.js');
 const { RAW_ERA_THEMES } = require('../js/data/era-themes.js');
 
-// graph-db.js tarayıcıda CDN'den gelen graphology'yi bekler; Node'da aynı
-// kütüphane devDependency olarak kuruludur (taklit değil, gerçek Graph).
+// Node'da graphology devDependency olarak kurulu; DI ile constructor'a verilir.
 const Graph = require('graphology');
-globalThis.window = { graphology: { Graph } };
 
 const ERAS = PhilosophySchema.ERAS;
 
@@ -58,7 +56,7 @@ test('her dönemin hem dark hem light teması var (era-themes ile SSOT uyumu)', 
 });
 
 test('gerçek veriyle graf kurulumu seviye ataması ERAS tabanlarından gelir ve sonraki döneme taşmaz', () => {
-  const db = new PhilosophyGraphDatabase(RAW_ENTITIES, RAW_RELATIONS);
+  const db = new PhilosophyGraphDatabase(RAW_ENTITIES, RAW_RELATIONS, { graphCtor: Graph });
   const baseById = new Map(ERAS.map(e => [e.id, e.baseLevel]));
   const nextBaseById = new Map(ERAS.map((e, idx) => [
     e.id,

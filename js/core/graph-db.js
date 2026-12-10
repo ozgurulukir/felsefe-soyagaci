@@ -4,11 +4,16 @@
  * =========================================================================
  */
 class PhilosophyGraphDatabase {
-  constructor(entities, relations) {
-    const GraphCtor = window.graphology && (window.graphology.Graph || window.graphology);
-    if (typeof GraphCtor !== 'function') {
+  // graphCtor: graphology Graph sınıfı (DI). Tarayıcıda window.graphology'den
+  // otomatik çözülür; Node testlerinde parametre olarak verilir.
+  constructor(entities, relations, { graphCtor = null } = {}) {
+    if (!graphCtor) {
+      graphCtor = typeof window !== 'undefined' && window.graphology && (window.graphology.Graph || window.graphology);
+    }
+    if (typeof graphCtor !== 'function') {
       throw new Error('[Graph Error] Graphology kütüphanesi yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.');
     }
+    const GraphCtor = graphCtor;
 
     // Graphology: düğüm, kenar ve komşuluk için tek doğruluk kaynağı (SSOT)
     this._graph = new GraphCtor({ type: 'directed', multi: true });
