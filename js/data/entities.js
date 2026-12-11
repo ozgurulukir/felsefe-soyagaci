@@ -708,6 +708,75 @@ const RAW_ENTITIES = Object.freeze({
       "Büyük Metafizik Şerhi"
     ]
   },
+  "suhreverdi": {
+    "id": "suhreverdi",
+    "name": "Sühreverdî (Şihâbeddin Yahyâ)",
+    "dates": "1154 – 1191",
+    "era": "ortacag",
+    "eraName": "İslam Felsefesi & İşrâk",
+    "school": "İşrâk Hikmeti (İlluminasyonizm)",
+    "city": "Sühreverdi / Halep (Şeyhü'l-İşrâk)",
+    "quote": "Işık kendiliğinden apaçıktır ve tanımlanmaya en az muhtaç olandır; her şey onunla aydınlanır.",
+    "summary": "Meşşâî mantık ve definisyon geleneğini eleştirerek bilgiyi huzûr (doğrudan hazır bulunuş) ve işrâk (kalbe doğan ışık) ile temellendirdi. Nûru'l-Envâr (Işıkların Işığı) merkezli hiyerarşik metafiziği, Plotinos–İbn Sînâ sudûr çizgisini İşrâk hikmetine dönüştürdü; 1191'de Halep'te idam edildi.",
+    "concepts": [
+      "İşrâk (İlluminasyon)",
+      "Nûru'l-Envâr (Işıkların Işığı)",
+      "Huzûrî Bilgi",
+      "Nur-Mâverâültabiat (Işık Metafiziği)",
+      "Tanımlanamayan Işık"
+    ],
+    "works": [
+      "Hikmetü'l-İşrâk (İşrâk Hikmeti)",
+      "Heyâkilü'n-Nûr (Işık Heykelleri)",
+      "Pertev-nâme"
+    ]
+  },
+  "fahreddin_razi": {
+    "id": "fahreddin_razi",
+    "name": "Fahreddin Râzî",
+    "dates": "1149 – 1210",
+    "era": "ortacag",
+    "eraName": "İslam Düşüncesi & Kelâm",
+    "school": "Eş'arî Kelâm & Felsefe Eleştirisi",
+    "city": "Rey / Herat (Maveraünnehir)",
+    "quote": "Akıl, vahyin hizmetinde nakledilen ile felsefenin sınırlarını zorlar; her mesele delille konuşur.",
+    "summary": "İbn Sînâ'nın İşârât'ını sistematik eleştirisiyle Meşşâî metafiziği sarsan büyük mütekellimdir. Gazzâlî sonrası kelâmı felsefîleştirdi, Tûsî'nin Yeni İbn Sînâcılığına meydan okudu ve Mafâtîhu'l-Gayb ile tefsiri felsefî bir soruşturmaya dönüştürdü.",
+    "concepts": [
+      "İşârât Eleştirisi",
+      "Mafâtîhu'l-Gayb (Tefsir)",
+      "Kelâmın Felsefîleşmesi",
+      "Hudûs & Atomculuk Tartışması",
+      "Beş Evrensel İlâhî Nizam"
+    ],
+    "works": [
+      "Mefâtîhu'l-Gayb (Tefsîr-i Kebîr)",
+      "Muhassal Efkâri'l-Mütekaddimîn ve'l-Müteahhirîn",
+      "El-Mebâhisü'l-Meşrikiyye"
+    ]
+  },
+  "ibnarabi": {
+    "id": "ibnarabi",
+    "name": "Muhyiddin İbnü'l-Arabî",
+    "dates": "1165 – 1240",
+    "era": "ortacag",
+    "eraName": "Tasavvuf Metafiziği (Vahdet-i Vücûd)",
+    "school": "Vahdet-i Vücûd / Ekberîlik",
+    "city": "Mürsiye (Endülüs) / Şam (Şeyh-i Ekber)",
+    "quote": "Kalbim her şekle girebilecek hâle geldi: ceylanlara otlak, keşişlere manastır; bir aşk dini üzereyim, aşk kervanı nereye giderse dinim oradır.",
+    "summary": "Vahdet-i Vücûd doktrininin kurucusu, 'Şeyh-i Ekber' (En Büyük Şeyh). Varlık tek ve mutlak Hakikat olup çokluk O'nun kendi kendini tecellisi ve âyân-ı sâbitenin aynalarında belirmesidir. Füsûsü'l-Hikem ve Fütûhât-ı Mekkiyye ile İslam metafiziğine irfanî-mistik bir sistem kurdu; etkisi Rûmî'den Mollâ Sadrâ'ya uzandı.",
+    "concepts": [
+      "Vahdet-i Vücûd",
+      "İnsân-ı Kâmil",
+      "A'yân-ı Sâbite",
+      "Hazerât-ı Hamse (Beş İlâhî Hazret)",
+      "Tecellî & Tahakkuk"
+    ],
+    "works": [
+      "Fütûhât-ı Mekkiyye",
+      "Füsûsü'l-Hikem",
+      "Tercümânü'l-Eşvâk"
+    ]
+  },
   "aquinas": {
     "id": "aquinas",
     "name": "Thomas Aquinas",
@@ -811,6 +880,29 @@ const RAW_ENTITIES = Object.freeze({
     "works": [
       "Prens (Il Principe)",
       "Titus Livius'un İlk On Kitabı Üzerine Söylevler"
+    ]
+  },
+  "mulla_sadra": {
+    "id": "mulla_sadra",
+    "name": "Mollâ Sadrâ (Sadrüddin Şirâzî)",
+    "dates": "1571 – 1640",
+    "era": "aydinlanma",
+    "eraName": "İslam Felsefesi & İşrâk",
+    "school": "Hikmet-i Muteâliye (Aşkın Hikmet) / İsfahan Okulu",
+    "city": "Şiraz / İsfahan (Sadrü'l-Müteellihîn)",
+    "quote": "Varlık asıldır (asâletü'l-vücûd); mahiyet onun gölgesi ve zihinsel bir itibarıdır.",
+    "summary": "Meşşâî, İşrâk, kelâm ve irfânı 'Hikmet-i Muteâliye' (Aşkın Hikmet) adlı metafizik sistemde birleştirdi. Varlığın aslîliği, cevherî hareket ve nefsin cismanîlikten ruhanîliğe yönelişi ile İbn Sînâ sonrası İslam felsefesinin zirvesini kurdu; Safevî İsfahan Okulu'nun kurucusudur.",
+    "concepts": [
+      "Asâletü'l-Vücûd (Varlığın Aslîliği)",
+      "Hareket-i Cevheriyye (Cevherî Hareket)",
+      "Hikmet-i Muteâliye",
+      "Esfâr-ı Erbaa (Dört Sefer)",
+      "Nefs-Ruh Beden Birliği"
+    ],
+    "works": [
+      "El-Hikmetü'l-Müteâliye fi'l-Esfâri'l-Akliyye (Esfâr)",
+      "Eş-Şevâhidü'r-Rubûbiyye",
+      "Kitâbü'l-Meşâir"
     ]
   },
   "bacon": {

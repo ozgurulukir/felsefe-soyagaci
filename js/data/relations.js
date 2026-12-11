@@ -264,6 +264,78 @@ const RAW_RELATIONS = Object.freeze([
     "label": "Varlık-Öz Ayrımı"
   },
   {
+    "from": "ibnisina",
+    "to": "suhreverdi",
+    "type": "influence",
+    "label": "İşrâk Eleştirisi & Mirası"
+  },
+  {
+    "from": "suhreverdi",
+    "to": "tusi",
+    "type": "influence",
+    "label": "İşrâk ile Meşşâî Sentezi"
+  },
+  {
+    "from": "gazali",
+    "to": "ibnarabi",
+    "type": "influence",
+    "label": "İhyâ & Kalp Bilgisi Mirası"
+  },
+  {
+    "from": "ibnisina",
+    "to": "fahreddin_razi",
+    "type": "influence",
+    "label": "İşârât Eleştirisi"
+  },
+  {
+    "from": "gazali",
+    "to": "fahreddin_razi",
+    "type": "influence",
+    "label": "Kelâm Mirası"
+  },
+  {
+    "from": "fahreddin_razi",
+    "to": "tusi",
+    "type": "influence",
+    "label": "Kelâmın Felsefîleşmesi"
+  },
+  {
+    "from": "ibnrushd",
+    "to": "ibnarabi",
+    "type": "influence",
+    "label": "Endülüs İrfan Geleneği"
+  },
+  {
+    "from": "suhreverdi",
+    "to": "mulla_sadra",
+    "type": "influence",
+    "label": "İşrâk Hikmeti & Hikmet-i Muteâliye"
+  },
+  {
+    "from": "ibnarabi",
+    "to": "mulla_sadra",
+    "type": "influence",
+    "label": "Vahdet-i Vücûd & Varlık Aslîliği"
+  },
+  {
+    "from": "ibnisina",
+    "to": "mulla_sadra",
+    "type": "influence",
+    "label": "Hikmet-i Muteâliye Sentezi"
+  },
+  {
+    "from": "mulla_sadra",
+    "to": "descartes",
+    "type": "influence",
+    "label": "Varlık Aslîliği & Cogito Paralelliği"
+  },
+  {
+    "from": "mulla_sadra",
+    "to": "spinoza",
+    "type": "influence",
+    "label": "Töz & Vahdet Paralelliği"
+  },
+  {
     "from": "aquinas",
     "to": "ockham",
     "type": "influence",

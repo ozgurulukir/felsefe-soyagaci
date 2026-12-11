@@ -51,8 +51,11 @@ let html = fs.readFileSync(INDEX_HTML, 'utf8');
 
 // 1. Header stats metni — id hedeflenir (setCount ile aynı yaklaşım); düz
 //    metin araması ileride metne ikinci bir geçiş yapılırsa yanlış yeri
-//    güncelleyebileceğinden id'li elemente sabitlenir
-const headerRegex = /(id="header-stats-text">)\d+ Düşünür • \d+ Bağlantı/;
+//    güncelleyebileceğinden id'li elemente sabitlenir. Span içeriği çok satırlı
+//    yazılabildiğinden (id ve metin farklı satırlarda) `>` sonrası boşluklar
+//    \s* ile atlanır — aksi hâlde replace sessizce eşleşmez, sayaç bayatlar
+//    (bkz. "83 Düşünür • 171 Bağlantı" düzeltmesi).
+const headerRegex = /(id="header-stats-text"[^>]*>\s*)\d+ Düşünür • \d+ Bağlantı/;
 html = html.replace(headerRegex, `$1${expectedHeaderText}`);
 
 // 2. count-all
