@@ -9,10 +9,9 @@ const { PhilosophySchema } = require('../js/core/schema.js');
 globalThis.PhilosophySchema = PhilosophySchema;
 const { PhilosophyGraphDatabase } = require('../js/core/graph-db.js');
 
-// graph-db.js tarayıcıda CDN'den gelen graphology'yi bekler; Node'da aynı
-// kütüphane devDependency olarak kuruludur (taklit değil, gerçek Graph).
+// Node'da graphology devDependency olarak kurulu; DI ile constructor'a verilir
+// (tarayıcıda window.graphology'den otomatik çözülür).
 const Graph = require('graphology');
-globalThis.window = { graphology: { Graph } };
 
 function makeEntity(id, era = 'antik') {
   return {
@@ -28,7 +27,7 @@ function makeDb() {
     { from: 'a', to: 'b', type: 'master', label: 'öğretti' },
     { from: 'c', to: 'b', type: 'influence', label: 'etkilendi' }
   ];
-  return new PhilosophyGraphDatabase(entities, relations);
+  return new PhilosophyGraphDatabase(entities, relations, { graphCtor: Graph });
 }
 
 const db = makeDb();
@@ -57,4 +56,47 @@ test('findPath: aynı düğüm → tek elemanlı yol', () => {
 test('findPath: bilinmeyen id → null', () => {
   assert.strictEqual(db.findPath('a', 'yok'), null);
   assert.strictEqual(db.findPath('yok', 'a'), null);
+});
+
+test('constructor: graphCtor verilmeden window da yoksa anlamlı hata fırlatır', () => {
+  const savedWindow = globalThis.window;
+  delete globalThis.window;
+  try {
+    assert.throws(
+      () => new PhilosophyGraphDatabase({}, []),
+      /Graphology kütüphanesi yüklenemedi/
+    );
+  } finally {
+    if (savedWindow !== undefined) globalThis.window = savedWindow;
+  }
+});
+
+test('constructor: graphCtor verilmezse window.graphology fallback\'i kullanılır (tarayıcı yolu)', () => {
+  const savedWindow = globalThis.window;
+  const entities = { a: makeEntity('a') };
+  try {
+    // UMD iki şekli de sunabilir: { Graph } nesnesi ve doğrudan Graph fonksiyonu;
+    // app.js tarayıcıda bu fallback'ten kurar, ikisi de çalışmalı.
+    globalThis.window = { graphology: { Graph } };
+    assert.strictEqual(new PhilosophyGraphDatabase(entities, []).getEntity('a').id, 'a');
+    globalThis.window = { graphology: Graph };
+    assert.strictEqual(new PhilosophyGraphDatabase(entities, []).getEntity('a').id, 'a');
+  } finally {
+    if (savedWindow !== undefined) globalThis.window = savedWindow;
+    else delete globalThis.window;
+  }
+});
+
+test('constructor: graphCtor verilirse window.graphology\'ye bakılmaz (DI öncelikli)', () => {
+  const savedWindow = globalThis.window;
+  globalThis.window = {
+    graphology: { Graph: class { constructor() { throw new Error('window ctor kullanılmamalı'); } } }
+  };
+  try {
+    const db = new PhilosophyGraphDatabase({ a: makeEntity('a') }, [], { graphCtor: Graph });
+    assert.strictEqual(db.getEntity('a').id, 'a');
+  } finally {
+    if (savedWindow !== undefined) globalThis.window = savedWindow;
+    else delete globalThis.window;
+  }
 });
