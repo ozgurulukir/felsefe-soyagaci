@@ -114,6 +114,12 @@ const RAW_RELATIONS = Object.freeze([
     "label": "Stoa Ahlakı"
   },
   {
+    "from": "seneca",
+    "to": "aurelius",
+    "type": "influence",
+    "label": "Roma Stoa Mirası"
+  },
+  {
     "from": "musonios",
     "to": "epiktetos",
     "type": "master",
@@ -453,7 +459,7 @@ const RAW_RELATIONS = Object.freeze([
     "from": "schelling",
     "to": "hegel",
     "type": "influence",
-    "label": "Mutlak İdealizm"
+    "label": "Genç Hegel ve Jena İşbirliği (1801-03)"
   },
   {
     "from": "kant",
@@ -898,6 +904,12 @@ const RAW_RELATIONS = Object.freeze([
     "to": "leukippos",
     "type": "influence",
     "label": "Bölünebilirlik Paradokslarına Yanıt"
+  },
+  {
+    "from": "thales",
+    "to": "anaksimenes",
+    "type": "master",
+    "label": "Milet Okulu"
   },
   {
     "from": "herakleitos",
