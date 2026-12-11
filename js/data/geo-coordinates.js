@@ -48,12 +48,16 @@ const PhilosophyGeo = (function () {
     omer_hayyam: [36.21, 58.79], // Nişabur (Horasan)
     tusi: [37.39, 46.24], // Meraga Rasathanesi
     ibnrushd: [37.88, -4.78], // Kurtuba (Cordoba, Endülüs)
+    suhreverdi: [36.20, 37.13], // Halep / Sühreverdi
+    fahreddin_razi: [35.60, 51.39], // Rey (Tahran)
+    ibnarabi: [37.99, -1.13], // Mürsiye (Murcia, Endülüs)
     aquinas: [41.55, 13.67], // Roccasecca / Napoli
     ockham: [51.29, -0.47], // Ockham (Surrey, İngiltere)
     ibnhaldun: [36.80, 10.18], // Tunus / Kahire
 
     // Rönesans & Aydınlanma
     machiavelli: [43.76, 11.25], // Floransa
+    mulla_sadra: [29.61, 52.53], // Şiraz (İsfahan Okulu)
     bacon: [51.50, -0.12], // Londra
     hobbes: [51.58, -2.10], // Malmesbury
     descartes: [46.97, 0.69], // La Haye en Touraine
