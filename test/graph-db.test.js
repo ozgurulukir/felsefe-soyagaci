@@ -70,3 +70,33 @@ test('constructor: graphCtor verilmeden window da yoksa anlamlı hata fırlatır
     if (savedWindow !== undefined) globalThis.window = savedWindow;
   }
 });
+
+test('constructor: graphCtor verilmezse window.graphology fallback\'i kullanılır (tarayıcı yolu)', () => {
+  const savedWindow = globalThis.window;
+  const entities = { a: makeEntity('a') };
+  try {
+    // UMD iki şekli de sunabilir: { Graph } nesnesi ve doğrudan Graph fonksiyonu;
+    // app.js tarayıcıda bu fallback'ten kurar, ikisi de çalışmalı.
+    globalThis.window = { graphology: { Graph } };
+    assert.strictEqual(new PhilosophyGraphDatabase(entities, []).getEntity('a').id, 'a');
+    globalThis.window = { graphology: Graph };
+    assert.strictEqual(new PhilosophyGraphDatabase(entities, []).getEntity('a').id, 'a');
+  } finally {
+    if (savedWindow !== undefined) globalThis.window = savedWindow;
+    else delete globalThis.window;
+  }
+});
+
+test('constructor: graphCtor verilirse window.graphology\'ye bakılmaz (DI öncelikli)', () => {
+  const savedWindow = globalThis.window;
+  globalThis.window = {
+    graphology: { Graph: class { constructor() { throw new Error('window ctor kullanılmamalı'); } } }
+  };
+  try {
+    const db = new PhilosophyGraphDatabase({ a: makeEntity('a') }, [], { graphCtor: Graph });
+    assert.strictEqual(db.getEntity('a').id, 'a');
+  } finally {
+    if (savedWindow !== undefined) globalThis.window = savedWindow;
+    else delete globalThis.window;
+  }
+});
